@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>书籍交换管理工具</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 二手书交换社区</h1>
+            <p class="subtitle">邻里书籍交换管理工具</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="books">书籍管理</button>
+            <button class="tab-btn" data-tab="requests">借阅申请</button>
+            <button class="tab-btn" data-tab="borrowed">在外借阅</button>
+            <button class="tab-btn" data-tab="ranking">借阅排行</button>
+        </nav>
+
+        <main>
+            <section id="books" class="tab-content active">
+                <div class="card">
+                    <h2>登记新书</h2>
+                    <form id="addBookForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>书名 *</label>
+                                <input type="text" name="title" required>
+                            </div>
+                            <div class="form-group">
+                                <label>作者 *</label>
+                                <input type="text" name="author" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>ISBN</label>
+                                <input type="text" name="isbn">
+                            </div>
+                            <div class="form-group">
+                                <label>所有者姓名 *</label>
+                                <input type="text" name="owner_name" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>状态</label>
+                                <select name="status">
+                                    <option value="可借阅">可借阅</option>
+                                    <option value="已借出">已借出</option>
+                                    <option value="不借了">不借了</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>书况 *</label>
+                                <select name="condition" required>
+                                    <option value="全新">全新</option>
+                                    <option value="良好" selected>良好</option>
+                                    <option value="一般">一般</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary">登记书籍</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h2>书籍列表</h2>
+                    <div class="filter-bar">
+                        <input type="text" id="bookSearch" placeholder="搜索书名、作者、所有者...">
+                        <select id="bookStatusFilter">
+                            <option value="">全部状态</option>
+                            <option value="可借阅">可借阅</option>
+                            <option value="已借出">已借出</option>
+                            <option value="不借了">不借了</option>
+                        </select>
+                    </div>
+                    <div id="booksList" class="book-grid"></div>
+                </div>
+            </section>
+
+            <section id="requests" class="tab-content">
+                <div class="card">
+                    <h2>发起借阅申请</h2>
+                    <form id="borrowRequestForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>选择书籍 *</label>
+                                <select name="book_id" id="bookSelect" required></select>
+                            </div>
+                            <div class="form-group">
+                                <label>申请者姓名 *</label>
+                                <input type="text" name="applicant_name" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>联系方式 *</label>
+                                <input type="text" name="contact" placeholder="手机号/微信" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary">提交申请</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h2>借阅申请列表</h2>
+                    <div id="requestsList"></div>
+                </div>
+            </section>
+
+            <section id="borrowed" class="tab-content">
+                <div class="card">
+                    <h2>在外借阅列表</h2>
+                    <p class="hint">超期未还的会以红色高亮显示</p>
+                    <div id="borrowedList"></div>
+                </div>
+            </section>
+
+            <section id="ranking" class="tab-content">
+                <div class="card">
+                    <h2>借阅排行榜 Top 10</h2>
+                    <div id="rankingList"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
